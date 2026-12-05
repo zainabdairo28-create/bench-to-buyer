@@ -25,9 +25,8 @@ label{font-weight:600;font-size:.9rem}.row{display:flex;justify-content:space-be
 <div class="top">Bench-to-<span>Buyer</span> Scorecard</div><main id="app"></main>
 <script>
 /* ===== EDIT THESE THREE LINES ===== */
-var https://calendly.com/zainabdairo28/15-minute-intro-call-content-and-messaging;      // your Calendly link
-var FORM_ENDPOINT="https://formspree.io/f/xjyrvvpz";     // your Formspree (or similar) URL. Empty = results show but nothing is sent to you
-var CONTACT_EMAIL="zainabdairo28@gmail.com";
+var https://calendly.com/zainabdairo28/15-minute-intro-call-content-and-messaging;      // 
+var FORM_ENDPOINT="https://formspree.io/f/xjyrvvpz";     //. var CONTACT_EMAIL="zainabdairo28@gmail.com";
 /* ================================== */
 var AREAS=[
 {k:"msg",n:"First screen",t:"The Buried Message",d:"Buyers cannot tell quickly what you sell, who it is for and why it matters, so they leave before they reach your best content.",f:["Write one sentence: we help [buyer] get [result] with [product].","Put it at the top of your homepage and in your LinkedIn headline.","Cut anything above it that does not support it."],z:"In a consult, the owner hears what is wrong first. A homepage should work the same way."},
@@ -80,6 +79,6 @@ function result(){var w=weakest(),t=tot(),sv=sev(S.sc[w.k]),band=t>=13?"Strong f
  '<div class="lab">ASSESSMENT</div><h1>'+w.t+'</h1><p><b style="color:'+sv[1]+'">Severity: '+sv[0]+'.</b> '+w.d+'</p>'+
  '<div class="lab">PLAN</div><ol class="fix">'+w.f.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>'+
  '<div class="note"><img class="ph" style="width:56px;height:56px" src="photo.jpg" alt=""><b>Dr. Zainab\'s note</b><br>'+w.z+'</div><div class="clr"></div></div>'+
- '<div class="card noprint"><h2>Want me to examine your real pages?</h2><p>The Bench-to-Buyer Diagnosis is a short written review of your homepage and key content, with plain-English fixes. Book a free 15-minute walkthrough to see if it fits.</p><a class="btn p" href="'+BOOKING_URL+'">Book a free 15-minute walkthrough</a><button class="btn p" style="background:var(--card);color:var(--navy);margin-top:10px" onclick="window.print()">Save my case note as PDF</button><button class="btn small" onclick="location.reload()">Retake the scorecard</button><p class="small mute">Questions? Email '+CONTACT_EMAIL+'</p></div>'}
+ '<div class="card noprint"><h2>Do you want me to examine your real pages?</h2><p>The Bench-to-Buyer Diagnosis is a short written review of your homepage and key content, with plain-English fixes. Book a free 15-minute walkthrough to see if it fits.</p><a class="btn p" href="'+BOOKING_URL+'">Book a free 15-minute walkthrough</a><button class="btn p" style="background:var(--card);color:var(--navy);margin-top:10px" onclick="window.print()">Save my case note as PDF</button><button class="btn small" onclick="location.reload()">Retake the scorecard</button><p class="small mute">Questions? Email '+CONTACT_EMAIL+'</p></div>'}
 render();
 </script></body></html>
