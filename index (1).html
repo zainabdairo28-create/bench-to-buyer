@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench-to-Buyer Scorecard | Dr. Zainab Dairo</title>
+<meta name="description" content="A free 3-minute scorecard for healthtech, animal health and agritech companies. Find the thorn in your content and what to fix first.">
+<meta property="og:title" content="Bench-to-Buyer Scorecard"><meta property="og:description" content="Is your science reaching your buyers? Find out in 3 minutes."><meta property="og:image" content="photo.jpg">
+<style>
+:root{--navy:#0A2E6E;--sky:#3DA5F4;--bg:#F3F7FC;--card:#fff;--ink:#1B2433;--mute:#5B6577;--line:#D6E2F2;--bad:#C0392B;--mid:#D68910;--ok:#1E8449}
+@media(prefers-color-scheme:dark){:root{--bg:#0B1730;--card:#12224A;--ink:#EAF1FB;--mute:#A9B8D2;--line:#26407A}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.top{background:var(--navy);color:#fff;padding:14px 20px;font-weight:700}.top span{color:var(--sky)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0}h2{font-size:1.15rem;margin:.2em 0 .6em}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.6px;color:var(--navy);background:#DCEBFB;padding:3px 9px;border-radius:99px}
+@media(prefers-color-scheme:dark){.tag{color:#fff;background:#1E3A78}}
+.mute{color:var(--mute)}.small{font-size:.82rem}.ph{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--sky);float:left;margin:0 14px 6px 0}
+.btn{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;margin-top:10px;cursor:pointer;text-decoration:none}
+.btn:hover,.btn:focus{border-color:var(--sky);outline:none}.btn.p{background:var(--navy);color:#fff;border-color:var(--navy);text-align:center;font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--sky)}
+input{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin:6px 0 12px;background:var(--card);color:var(--ink)}
+label{font-weight:600;font-size:.9rem}.row{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}
+.note{border-left:4px solid var(--sky);padding:4px 0 4px 14px;margin:14px 0}.lab{font-size:.72rem;font-weight:800;letter-spacing:.8px;color:var(--sky);margin-top:14px}
+.clr{clear:both}.fix li{margin:6px 0}
+@media print{.top,.noprint{display:none}body{background:#fff;color:#000}.card{border:1px solid #999}}
+</style></head><body>
+<div class="top">Bench-to-<span>Buyer</span> Scorecard</div><main id="app"></main>
+<script>
+/* ===== EDIT THESE THREE LINES ===== */
+var BOOKING_URL="#";      // your Calendly link
+var FORM_ENDPOINT="";     // your Formspree (or similar) URL. Empty = results show but nothing is sent to you
+var CONTACT_EMAIL="zainabdairo28@gmail.com";
+/* ================================== */
+var AREAS=[
+{k:"msg",n:"First screen",t:"The Buried Message",d:"Buyers cannot tell quickly what you sell, who it is for and why it matters, so they leave before they reach your best content.",f:["Write one sentence: we help [buyer] get [result] with [product].","Put it at the top of your homepage and in your LinkedIn headline.","Cut anything above it that does not support it."],z:"In a consult, the owner hears what is wrong first. A homepage should work the same way."},
+{k:"lang",n:"Language",t:"The Jargon Wall",d:"Your content is written for the people who built the product, not the people who decide to buy it.",f:["Circle every term a buyer would not use in normal conversation.","Replace it, or explain it in one short sentence.","Read your homepage aloud and split any sentence you stumble over."],z:"A textbook explanation can leave a worried owner nodding and still lost. Plain words are what lead to a decision."},
+{k:"proof",n:"Proof",t:"The Proof Gap",d:"Buyers are being asked to trust claims they cannot check.",f:["Put the source next to each key claim.","Show one real example, with permission.","Say what you measured and how."],z:"A diagnosis is easier to trust when the owner can see what it is based on. Buyers need the same."},
+{k:"next",n:"Next step",t:"The Dead End",d:"Buyers understand you but do not know what to do next, so their interest fades.",f:["Give each key page one clear next step.","Say what happens after they click.","Reply to every enquiry within one business day."],z:"Every good consult ends with what happens next. If a visitor leaves without that, the visit was wasted."}];
+var AUD={
+ah:{n:"Animal health",b:"a vet or clinic owner",pain:"a missed diagnosis or a stock problem",terms:"sensitivity, species and storage",ev:"data or trials",use:"clinic, farm or distributor results",cta:"request samples or book a demo"},
+ag:{n:"Agritech",b:"a farmer or agronomist",pain:"losses, low yield or high costs",terms:"yield, cost per hectare or losses",ev:"field trial data",use:"farm or co-operative results",cta:"request a field demo or call"},
+ht:{n:"Healthtech",b:"a clinician or procurement lead",pain:"a slow workflow or a compliance risk",terms:"workflow steps and time saved",ev:"studies, pilots or approvals",use:"hospital or clinic use",cta:"request a demo or a pilot"}};
+var QT=[["msg","Open your homepage on your phone and give it 5 seconds. Could {b} tell what your product does and who it is for?"],
+["msg","Read only your homepage headline. Does it name a problem {b} already has, such as {pain}, or only your technology?"],
+["lang","Open one product page. Does it describe results the way {b} would, in terms like {terms}?"],
+["lang","Search your page for technical terms and acronyms. Is each one explained the first time it appears?"],
+["proof","Click through your three biggest claims. Does each one lead to {ev} that {b} can check?"],
+["proof","Do you show real {use}, with permission, and say what changed?"],
+["next","Scroll your key pages. Does each one end with a single clear next step, such as {cta}?"],
+["next","Send yourself an enquiry through your contact form or WhatsApp. Did a real person reply within one business day?"]];
+var OPT=[["No",0],["Partly",1],["Yes",2]];
+var S={step:"intro",aud:null,i:0,sc:{msg:0,lang:0,proof:0,next:0},name:""},hist=[];
+var app=document.getElementById("app");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function Q(i){var a=AUD[S.aud],t=QT[i][1];return t.replace(/\{(\w+)\}/g,function(m,k){return a[k]})}
+function area(k){return AREAS.filter(function(x){return x.k===k})[0]}
+function render(){
+ if(S.step==="intro"){app.innerHTML='<div class="card"><img class="ph" src="photo.jpg" alt="Dr. Zainab Dairo"><span class="tag">FREE · 3 MINUTES</span><h1>Is your science reaching your buyers?</h1><div class="clr"></div><p>I am Dr. Zainab Dairo, a veterinarian turned B2B content strategist. Early in my practice, a dog came in limping. The owner was sure the leg was broken and asked for painkillers. The bones were fine. A thorn was stuck between the pads. Painkillers would have hidden the limp while the infection grew.</p><p>Content works the same way. More posts and more ads are painkillers. Jargon is often the thorn. This scorecard helps you find it.</p><p class="mute small"><b>Bench-to-Buyer</b> means the journey from your bench (your lab, your science, your product team) to your buyer (the person who decides to pay). You will do 8 quick checks on your own pages and get a case note with your biggest problem and what to fix first.</p><button class="btn p" onclick="go(\'aud\')">Start the scorecard</button></div>';return}
+ if(S.step==="aud"){app.innerHTML='<div class="card"><h2>Which best describes your company?</h2><p class="mute">The checks will be written for your buyers.</p>'+Object.keys(AUD).map(function(k){return '<button class="btn" onclick="pick(\''+k+'\')"><b>'+AUD[k].n+'</b><br><span class="mute small">Buyer: '+AUD[k].b+'</span></button>'}).join("")+'</div>';return}
+ if(S.step==="q"){var q=QT[S.i],pct=Math.round(S.i/QT.length*100);
+  app.innerHTML='<div class="card"><div class="row"><span class="tag">'+esc(area(q[0]).n.toUpperCase())+'</span><span class="mute">Check '+(S.i+1)+' of '+QT.length+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><h2>'+esc(Q(S.i))+'</h2>'+OPT.map(function(o){return '<button class="btn" onclick="ans('+o[1]+')">'+o[0]+'</button>'}).join("")+(S.i>0?'<button class="btn small" onclick="back()">Back</button>':'')+'</div>';return}
+ if(S.step==="form"){app.innerHTML='<div class="card"><span class="tag">YOUR CASE NOTE IS READY</span><h2>Where should I send it?</h2><p class="mute">Add your details to see your result. I will use them only to send your result and follow up about it.</p><label>Your name</label><input id="nm" autocomplete="name"><label>Email address</label><input id="em" type="email" autocomplete="email"><label>WhatsApp number</label><input id="wa" type="tel" placeholder="+234 800 000 0000" autocomplete="tel"><p id="err" class="small" style="color:var(--bad)"></p><button class="btn p" onclick="submitForm()">Show my case note</button></div>';return}
+ if(S.step==="res")result()}
+function go(s){S.step=s;render();window.scrollTo(0,0)}
+function pick(k){S.aud=k;S.i=0;hist=[];S.sc={msg:0,lang:0,proof:0,next:0};S.step="q";render()}
+function ans(v){var q=QT[S.i];S.sc[q[0]]+=v;hist.push([q[0],v]);S.i++;if(S.i>=QT.length)S.step="form";render();window.scrollTo(0,0)}
+function back(){if(!hist.length)return;var h=hist.pop();S.sc[h[0]]-=h[1];S.i--;render()}
+function weakest(){var w=AREAS[0];AREAS.forEach(function(a){if(S.sc[a.k]<S.sc[w.k])w=a});return w}
+function sev(n){return n<=1?["HIGH","var(--bad)"]:n===2?["MODERATE","var(--mid)"]:["LOW","var(--ok)"]}
+function tot(){var t=0;AREAS.forEach(function(a){t+=S.sc[a.k]});return t}
+function submitForm(){var n=document.getElementById("nm").value.trim(),e=document.getElementById("em").value.trim(),w=document.getElementById("wa").value.trim();
+ if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)||w.replace(/\D/g,"").length<7){document.getElementById("err").textContent="Please add your name, a valid email address and your WhatsApp number.";return}
+ S.name=n;var wk=weakest();
+ if(FORM_ENDPOINT){try{var fd=new FormData();fd.append("name",n);fd.append("email",e);fd.append("whatsapp",w);fd.append("audience",AUD[S.aud].n);fd.append("score",tot()+"/16");fd.append("biggest_problem",wk.t);
+  fetch(FORM_ENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"}}).catch(function(){})}catch(x){}}
+ S.step="res";render();window.scrollTo(0,0)}
+function result(){var w=weakest(),t=tot(),sv=sev(S.sc[w.k]),band=t>=13?"Strong foundation":t>=8?"Fixable gaps":"Buyers are likely getting lost";
+ var bars=AREAS.map(function(a){var s=S.sc[a.k];return '<div class="row"><span>'+a.n+'</span><span>'+s+' / 4</span></div><div class="bar"><i style="width:'+(s/4*100)+'%;background:'+sev(s)[1]+'"></i></div>'}).join("");
+ app.innerHTML='<div class="card"><span class="tag">CASE NOTE · '+esc(AUD[S.aud].n.toUpperCase())+'</span><p class="mute small" style="margin:8px 0 0">Prepared for '+esc(S.name)+'</p>'+
+ '<div class="lab">PRESENTING COMPLAINT</div><p>Buyers are not responding to your content the way your product deserves.</p>'+
+ '<div class="lab">FINDINGS</div><p class="mute" style="margin:0">Overall: '+t+' / 16. '+band+'.</p>'+bars+
+ '<div class="lab">ASSESSMENT</div><h1>'+w.t+'</h1><p><b style="color:'+sv[1]+'">Severity: '+sv[0]+'.</b> '+w.d+'</p>'+
+ '<div class="lab">PLAN</div><ol class="fix">'+w.f.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>'+
+ '<div class="note"><img class="ph" style="width:56px;height:56px" src="photo.jpg" alt=""><b>Dr. Zainab\'s note</b><br>'+w.z+'</div><div class="clr"></div></div>'+
+ '<div class="card noprint"><h2>Want me to examine your real pages?</h2><p>The Bench-to-Buyer Diagnosis is a short written review of your homepage and key content, with plain-English fixes. Book a free 15-minute walkthrough to see if it fits.</p><a class="btn p" href="'+BOOKING_URL+'">Book a free 15-minute walkthrough</a><button class="btn p" style="background:var(--card);color:var(--navy);margin-top:10px" onclick="window.print()">Save my case note as PDF</button><button class="btn small" onclick="location.reload()">Retake the scorecard</button><p class="small mute">Questions? Email '+CONTACT_EMAIL+'</p></div>'}
+render();
+</script></body></html>
